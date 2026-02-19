@@ -1,0 +1,1279 @@
+<function_calls>
+<invoke name="artifact">
+<parameter name="command">create</parameter>
+<parameter name="filename">restaurant.html</parameter>
+<parameter name="language">html</parameter>
+<parameter name="content"><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>مطعم لافييستا</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+:root{
+  --gold:#d4a843;
+  --gold2:#f0c96b;
+  --dark:#0e0e0e;
+  --dark2:#161616;
+  --dark3:#1f1f1f;
+  --light:#f8f2e6;
+  --red:#c0392b;
+  --text:#c8c8c8;
+}
+body{font-family:'Tajawal',sans-serif;background:var(--dark);color:#fff;overflow-x:hidden}
+
+/* ══════════════════ SCROLLBAR ══════════════════ */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:#0e0e0e}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ══════════════════ NAVBAR ══════════════════ */
+#navbar{
+  position:fixed;top:0;width:100%;z-index:9999;
+  padding:20px 80px;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .4s ease;
+}
+#navbar.scrolled{
+  background:rgba(10,10,10,.97);
+  backdrop-filter:blur(20px);
+  padding:14px 80px;
+  border-bottom:1px solid rgba(212,168,67,.15);
+  box-shadow:0 4px 30px rgba(0,0,0,.5);
+}
+.logo-wrap{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo-icon{
+  width:46px;height:46px;
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;
+  box-shadow:0 4px 15px rgba(212,168,67,.4);
+}
+.logo-text{font-size:24px;font-weight:900;color:#fff;letter-spacing:1px}
+.logo-text span{color:var(--gold)}
+
+nav ul{list-style:none;display:flex;align-items:center;gap:10px}
+nav ul li a{
+  color:#bbb;text-decoration:none;
+  font-size:15px;font-weight:500;
+  padding:8px 16px;border-radius:8px;
+  transition:all .3s;
+}
+nav ul li a:hover{color:#fff;background:rgba(255,255,255,.07)}
+.nav-cta{
+  background:linear-gradient(135deg,var(--gold),#a07020) !important;
+  color:#000 !important;font-weight:700 !important;
+  box-shadow:0 4px 20px rgba(212,168,67,.35);
+}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,168,67,.5) !important;background:rgba(0,0,0,0) !important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px}
+.hamburger span{display:block;width:25px;height:2px;background:var(--gold);border-radius:2px;transition:.3s}
+
+/* ══════════════════ HERO ══════════════════ */
+.hero{
+  height:100vh;min-height:700px;
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 60% 50%,#2a1800 0%,#0e0e0e 65%);
+}
+.hero-bg::after{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a843' fill-opacity='0.04'%3E%3Ccircle cx='30' cy='30' r='1'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;
+  background:radial-gradient(circle,rgba(212,168,67,.12) 0%,transparent 70%);
+  border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:glowPulse 4s ease-in-out infinite;
+}
+@keyframes glowPulse{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:.7}50%{transform:translate(-50%,-50%) scale(1.15);opacity:1}}
+
+.floating-icon{
+  position:absolute;font-size:28px;
+  animation:floatRandom 6s ease-in-out infinite;
+  opacity:.18;user-select:none;pointer-events:none;
+}
+.fi1{top:15%;left:8%;animation-delay:0s}
+.fi2{top:25%;right:10%;animation-delay:1.5s;font-size:22px}
+.fi3{bottom:20%;left:12%;animation-delay:.8s;font-size:20px}
+.fi4{bottom:28%;right:8%;animation-delay:2.2s}
+.fi5{top:55%;left:5%;animation-delay:3s;font-size:18px}
+.fi6{top:10%;right:25%;animation-delay:1s;font-size:16px}
+@keyframes floatRandom{0%,100%{transform:translateY(0) rotate(0deg)}33%{transform:translateY(-20px) rotate(5deg)}66%{transform:translateY(10px) rotate(-3deg)}}
+
+.hero-content{position:relative;z-index:2;max-width:800px;padding:0 20px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(212,168,67,.4);
+  background:rgba(212,168,67,.08);
+  color:var(--gold);
+  padding:8px 22px;border-radius:50px;
+  font-size:13px;letter-spacing:3px;font-weight:600;
+  margin-bottom:28px;
+  animation:fadeSlideDown .8s ease both;
+}
+.hero-tag i{font-size:10px}
+.hero h1{
+  font-size:clamp(44px,8vw,96px);
+  font-weight:900;line-height:1.05;
+  animation:fadeSlideUp .9s ease .2s both;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,var(--gold),var(--gold2),var(--gold));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  background-size:200%;
+  animation:shimmer 3s ease infinite;
+}
+@keyframes shimmer{0%{background-position:200%}100%{background-position:-200%}}
+.hero-sub{
+  font-size:clamp(15px,2vw,19px);color:var(--text);
+  line-height:1.9;margin:22px auto;max-width:550px;
+  animation:fadeSlideUp .9s ease .35s both;
+}
+.hero-btns{
+  display:flex;gap:15px;justify-content:center;flex-wrap:wrap;
+  margin-top:38px;
+  animation:fadeSlideUp .9s ease .5s both;
+}
+.btn{
+  padding:16px 38px;border-radius:50px;
+  font-size:16px;font-weight:700;
+  text-decoration:none;cursor:pointer;border:none;
+  font-family:'Tajawal',sans-serif;
+  transition:all .3s;display:inline-flex;align-items:center;gap:9px;
+}
+.btn-gold{
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  color:#000;box-shadow:0 8px 30px rgba(212,168,67,.4);
+}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(212,168,67,.55)}
+.btn-ghost{
+  background:transparent;color:#fff;
+  border:2px solid rgba(255,255,255,.2);
+}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+
+.hero-scroll{
+  position:absolute;bottom:35px;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  color:#555;font-size:12px;letter-spacing:2px;
+  animation:fadeSlideUp 1s ease .8s both;
+}
+.scroll-line{width:1px;height:50px;background:linear-gradient(to bottom,var(--gold),transparent);animation:scrollAnim 2s ease infinite}
+@keyframes scrollAnim{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* ══════════════════ STATS BAR ══════════════════ */
+.stats-bar{
+  background:linear-gradient(135deg,#1a1000,#1f1500,#1a1000);
+  border-top:1px solid rgba(212,168,67,.15);
+  border-bottom:1px solid rgba(212,168,67,.15);
+  padding:45px 80px;
+  display:flex;justify-content:space-around;align-items:center;flex-wrap:wrap;gap:30px;
+}
+.stat-item{text-align:center}
+.stat-num{
+  font-size:clamp(38px,4vw,54px);font-weight:900;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  line-height:1;
+}
+.stat-label{color:var(--text);font-size:14px;margin-top:6px;font-weight:500;letter-spacing:1px}
+.stat-divider{width:1px;height:60px;background:rgba(212,168,67,.2)}
+
+/* ══════════════════ SECTIONS ══════════════════ */
+section{padding:110px 80px}
+.sec-label{
+  display:inline-flex;align-items:center;gap:8px;
+  color:var(--gold);font-size:12px;font-weight:700;letter-spacing:4px;text-transform:uppercase;
+  margin-bottom:14px;
+}
+.sec-label::before,.sec-label::after{content:'';display:block;width:30px;height:1px;background:var(--gold)}
+.sec-title{font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1.2;margin-bottom:16px}
+.sec-title span{color:var(--gold)}
+.sec-desc{color:var(--text);font-size:16px;line-height:1.9;max-width:580px}
+.sec-header{text-align:center;margin-bottom:70px}
+.sec-header .sec-desc{margin:0 auto}
+
+/* ══════════════════ ABOUT ══════════════════ */
+.about{background:var(--dark2);padding:110px 80px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about-imgs{position:relative;height:520px}
+.about-img-main{
+  position:absolute;right:0;top:0;
+  width:75%;height:420px;
+  background:linear-gradient(135deg,#2a1800,#3d2500);
+  border-radius:24px;
+  display:flex;align-items:center;justify-content:center;font-size:100px;
+  border:1px solid rgba(212,168,67,.15);
+  box-shadow:0 20px 60px rgba(0,0,0,.5);
+  overflow:hidden;
+}
+.about-img-main::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,rgba(212,168,67,.08),transparent);
+}
+.about-img-sec{
+  position:absolute;left:0;bottom:0;
+  width:55%;height:280px;
+  background:linear-gradient(135deg,#1a0e00,#2a1500);
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;font-size:60px;
+  border:2px solid rgba(212,168,67,.25);
+  box-shadow:0 10px 40px rgba(0,0,0,.5);
+}
+.about-award{
+  position:absolute;top:30px;left:0;
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  color:#000;border-radius:18px;
+  padding:18px 22px;text-align:center;
+  box-shadow:0 10px 35px rgba(212,168,67,.4);
+  z-index:2;
+}
+.about-award .num{font-size:34px;font-weight:900;line-height:1}
+.about-award .lbl{font-size:11px;font-weight:700;opacity:.8}
+.about-text .sec-label,.about-text .sec-title,.about-text .sec-desc{text-align:right}
+.about-features{margin:30px 0;display:flex;flex-direction:column;gap:16px}
+.ab-feat{
+  display:flex;align-items:center;gap:15px;
+  padding:16px 20px;background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);border-radius:14px;
+  transition:.3s;
+}
+.ab-feat:hover{border-color:rgba(212,168,67,.3);background:rgba(212,168,67,.05)}
+.ab-feat-icon{
+  width:44px;height:44px;min-width:44px;
+  background:rgba(212,168,67,.12);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:var(--gold);
+}
+.ab-feat-text h4{font-size:15px;font-weight:700;margin-bottom:2px}
+.ab-feat-text p{font-size:13px;color:#777}
+
+/* ══════════════════ MENU ══════════════════ */
+.menu{background:var(--dark);padding:110px 80px}
+.menu-filters{
+  display:flex;justify-content:center;gap:10px;
+  flex-wrap:wrap;margin-bottom:55px;
+}
+.filter-btn{
+  padding:11px 26px;border-radius:50px;
+  border:1.5px solid rgba(212,168,67,.25);
+  background:transparent;color:#888;
+  font-size:14px;font-weight:600;cursor:pointer;
+  font-family:'Tajawal',sans-serif;transition:.3s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  border-color:transparent;color:#000;
+  box-shadow:0 5px 20px rgba(212,168,67,.35);
+}
+.menu-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:28px}
+.dish-card{
+  background:var(--dark3);border-radius:22px;overflow:hidden;
+  border:1px solid rgba(255,255,255,.05);
+  transition:all .4s;position:relative;
+  cursor:pointer;
+}
+.dish-card:hover{
+  transform:translateY(-10px);
+  border-color:rgba(212,168,67,.3);
+  box-shadow:0 25px 60px rgba(0,0,0,.6);
+}
+.dish-card:hover .dish-img-emoji{transform:scale(1.15) rotate(5deg)}
+.dish-img{
+  height:210px;
+  background:linear-gradient(135deg,#1a0e00,#2a1800);
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.dish-img::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to bottom,transparent 50%,rgba(0,0,0,.4));
+}
+.dish-img-emoji{font-size:85px;transition:.4s;z-index:1;position:relative}
+.dish-badge{
+  position:absolute;top:14px;right:14px;z-index:2;
+  padding:5px 14px;border-radius:20px;
+  font-size:11px;font-weight:800;letter-spacing:.5px;
+}
+.badge-hot{background:linear-gradient(135deg,#c0392b,#8b1010);color:#fff}
+.badge-new{background:linear-gradient(135deg,#1a6b3a,#0d4a25);color:#5deb95}
+.badge-top{background:linear-gradient(135deg,var(--gold),#a07020);color:#000}
+.dish-like{
+  position:absolute;bottom:14px;left:14px;z-index:2;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(0,0,0,.5);backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,.1);
+  display:flex;align-items:center;justify-content:center;
+  color:#ff6b6b;font-size:15px;
+  transition:.3s;cursor:pointer;
+}
+.dish-like:hover{background:rgba(255,107,107,.2);transform:scale(1.15)}
+.dish-body{padding:22px}
+.dish-rating{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.stars-g{color:var(--gold);font-size:13px;letter-spacing:1px}
+.rating-count{color:#555;font-size:12px}
+.dish-body h3{font-size:19px;font-weight:800;margin-bottom:8px;line-height:1.3}
+.dish-body p{color:#666;font-size:13px;line-height:1.7;margin-bottom:18px}
+.dish-footer{display:flex;align-items:center;justify-content:space-between}
+.dish-price{font-size:26px;font-weight:900;color:var(--gold);line-height:1}
+.dish-price small{font-size:13px;color:#555;font-weight:400}
+.add-to-cart{
+  width:42px;height:42px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  border:none;color:#000;font-size:20px;font-weight:700;
+  cursor:pointer;transition:.3s;
+  display:flex;align-items:center;justify-content:center;
+}
+.add-to-cart:hover{transform:rotate(90deg) scale(1.1);box-shadow:0 5px 20px rgba(212,168,67,.5)}
+
+/* ══════════════════ EXPERIENCE ══════════════════ */
+.experience{
+  background:linear-gradient(135deg,#100800,#1a1000,#0e0e0e);
+  padding:110px 80px;
+  position:relative;overflow:hidden;
+}
+.experience::before{
+  content:'';position:absolute;
+  width:600px;height:600px;
+  background:radial-gradient(circle,rgba(212,168,67,.07) 0%,transparent 70%);
+  border-radius:50%;
+  right:-150px;top:-150px;
+}
+.exp-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;position:relative;z-index:1}
+.exp-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.exp-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:20px;padding:26px;
+  transition:.4s;text-align:center;
+}
+.exp-card:hover{background:rgba(212,168,67,.07);border-color:rgba(212,168,67,.3);transform:translateY(-6px)}
+.exp-card.featured{
+  grid-column:1/-1;
+  background:linear-gradient(135deg,rgba(212,168,67,.1),rgba(160,112,32,.05));
+  border-color:rgba(212,168,67,.3);
+}
+.exp-icon{font-size:38px;margin-bottom:14px}
+.exp-card h3{font-size:17px;font-weight:800;margin-bottom:8px}
+.exp-card p{font-size:13px;color:#666;line-height:1.7}
+.exp-text .sec-desc{margin-bottom:30px}
+.exp-quote{
+  padding:24px;
+  background:rgba(255,255,255,.03);
+  border-right:3px solid var(--gold);
+  border-radius:0 14px 14px 0;
+  margin:30px 0;
+}
+.exp-quote p{color:var(--text);font-size:16px;line-height:1.9;font-style:italic}
+.exp-quote cite{display:block;margin-top:12px;color:var(--gold);font-size:13px;font-weight:700;font-style:normal}
+.exp-text .sec-label,.exp-text .sec-title,.exp-text .sec-desc{text-align:right}
+
+/* ══════════════════ GALLERY ══════════════════ */
+.gallery{background:var(--dark2);padding:110px 80px}
+.gallery-mosaic{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-template-rows:250px 250px;
+  gap:14px;
+}
+.gal-item{
+  border-radius:18px;overflow:hidden;
+  position:relative;cursor:pointer;
+}
+.gal-item:nth-child(1){grid-column:1/3;grid-row:1/3}
+.gal-item:nth-child(5){grid-column:3/5}
+.gal-inner{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  transition:.5s;position:relative;
+}
+.gi1{background:linear-gradient(135deg,#2d1500,#4a2500);font-size:110px}
+.gi2{background:linear-gradient(135deg,#002515,#003d22);font-size:70px}
+.gi3{background:linear-gradient(135deg,#20002a,#38004a);font-size:70px}
+.gi4{background:linear-gradient(135deg,#001520,#002535);font-size:100px}
+.gi5{background:linear-gradient(135deg,#1a1200,#2a1e00);font-size:75px}
+.gal-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.75);
+  opacity:0;transition:.4s;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;
+}
+.gal-overlay i{font-size:32px;color:var(--gold)}
+.gal-overlay span{color:#fff;font-size:15px;font-weight:600}
+.gal-item:hover .gal-overlay{opacity:1}
+.gal-item:hover .gal-inner{transform:scale(1.06)}
+
+/* ══════════════════ TESTIMONIALS ══════════════════ */
+.testimonials{background:var(--dark);padding:110px 80px}
+.reviews-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:24px}
+.review-card{
+  background:var(--dark3);border-radius:22px;
+  padding:32px;border:1px solid rgba(255,255,255,.05);
+  position:relative;transition:.4s;
+  display:flex;flex-direction:column;gap:18px;
+}
+.review-card:hover{border-color:rgba(212,168,67,.25);transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.review-card.featured-review{
+  border-color:rgba(212,168,67,.3);
+  background:linear-gradient(145deg,#1f1a10,#1a1a1a);
+}
+.review-q{
+  position:absolute;top:20px;left:24px;
+  font-size:70px;font-family:Georgia,serif;
+  color:var(--gold);opacity:.12;line-height:1;
+  pointer-events:none;
+}
+.review-stars{color:var(--gold);font-size:16px;letter-spacing:2px}
+.review-text{color:var(--text);font-size:15px;line-height:1.9;flex:1}
+.reviewer{display:flex;align-items:center;gap:14px;padding-top:18px;border-top:1px solid rgba(255,255,255,.05)}
+.rev-avatar{
+  width:50px;height:50px;border-radius:50%;
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;color:#000;
+  flex-shrink:0;font-family:'Tajawal',sans-serif;
+}
+.rev-name{font-size:16px;font-weight:700}
+.rev-role{font-size:13px;color:#555;margin-top:2px}
+.rev-verified{color:#4ade80;font-size:12px;margin-top:3px;display:flex;align-items:center;gap:4px}
+
+/* ══════════════════ RESERVATION ══════════════════ */
+.reservation{
+  background:linear-gradient(135deg,#0e0800,#181000,#0e0e0e);
+  padding:110px 80px;
+  position:relative;overflow:hidden;
+}
+.reservation::after{
+  content:'';position:absolute;
+  left:-200px;bottom:-200px;
+  width:500px;height:500px;
+  background:radial-gradient(circle,rgba(212,168,67,.08) 0%,transparent 70%);
+  border-radius:50%;
+}
+.res-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:80px;align-items:start;position:relative;z-index:1}
+.res-info .sec-label,.res-info .sec-title,.res-info .sec-desc{text-align:right}
+.res-info .sec-desc{margin-bottom:35px}
+.contact-cards{display:flex;flex-direction:column;gap:14px}
+.contact-card{
+  display:flex;align-items:center;gap:16px;
+  padding:18px 22px;
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:16px;transition:.3s;
+}
+.contact-card:hover{border-color:rgba(212,168,67,.3);background:rgba(212,168,67,.05)}
+.cc-icon{
+  width:48px;height:48px;min-width:48px;border-radius:14px;
+  background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;color:var(--gold);
+}
+.cc-label{font-size:12px;color:#555;margin-bottom:3px;font-weight:500}
+.cc-value{font-size:15px;color:#ddd;font-weight:600}
+
+.res-form-wrap{
+  background:var(--dark3);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:28px;
+  padding:44px;
+}
+.res-form-wrap h3{
+  font-size:24px;font-weight:900;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--gold),var(--gold2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.res-form-wrap p{color:#555;font-size:14px;margin-bottom:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.form-row.full{grid-template-columns:1fr}
+.f-group{display:flex;flex-direction:column;gap:7px}
+.f-group label{font-size:13px;color:#777;font-weight:500}
+.f-group input,.f-group select,.f-group textarea{
+  background:#111;
+  border:1.5px solid rgba(255,255,255,.08);
+  border-radius:12px;
+  padding:14px 16px;
+  color:#fff;font-size:15px;
+  font-family:'Tajawal',sans-serif;
+  outline:none;transition:.3s;
+}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{
+  border-color:var(--gold);
+  background:#151005;
+  box-shadow:0 0 0 3px rgba(212,168,67,.1);
+}
+.f-group select option{background:#1a1a1a}
+.f-group textarea{resize:vertical;min-height:100px}
+.f-group input::placeholder{color:#444}
+.form-submit{
+  width:100%;margin-top:24px;
+  padding:17px;border-radius:14px;
+  background:linear-gradient(135deg,var(--gold),#a07020);
+  border:none;color:#000;
+  font-size:17px;font-weight:800;
+  font-family:'Tajawal',sans-serif;cursor:pointer;
+  transition:.3s;
+  box-shadow:0 8px 30px rgba(212,168,67,.35);
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.form-submit:hover{transform:translateY(-3px);box-shadow:0 16px 45px rgba(212,168,67,.5)}
+
+/* ══════════════════ CTA ══════════════════ */
+.cta-section{
+  padding:90px 80px;
+  background:linear-gradient(135deg,var(--gold) 0%,#c49020 40%,#8a6010 100%);
+  text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23000' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.cta-section h2{font-size:clamp(30px,5vw,54px);font-weight:900;color:#000;margin-bottom:16px;position:relative}
+.cta-section p{font-size:18px;color:rgba(0,0,0,.7);margin-bottom:38px;max-width:550px;margin-inline:auto;position:relative}
+.btn-dark{
+  background:#000;color:var(--gold);
+  padding:17px 45px;border-radius:50px;
+  font-size:17px;font-weight:800;
+  text-decoration:none;display:inline-flex;align-items:center;gap:10px;
+  transition:.3s;box-shadow:0 8px 30px rgba(0,0,0,.3);
+  position:relative;
+}
+.btn-dark:hover{background:#111;transform:translateY(-3px);box-shadow:0 16px 45px rgba(0,0,0,.4)}
+
+/* ══════════════════ FOOTER ══════════════════ */
+footer{
+  background:#080808;
+  border-top:1px solid rgba(212,168,67,.12);
+  padding:75px 80px 30px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:55px;margin-bottom:55px;
+}
+.footer-brand p{color:#555;font-size:14px;line-height:1.9;max-width:270px;margin:15px 0 25px}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:42px;height:42px;border-radius:12px;
+  border:1px solid rgba(212,168,67,.2);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--gold);font-size:17px;text-decoration:none;
+  transition:.3s;
+}
+.socials a:hover{background:var(--gold);color:#000;border-color:var(--gold);transform:translateY(-3px)}
+.footer-col h4{color:var(--gold);font-size:17px;font-weight:700;margin-bottom:22px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+.footer-col ul a{color:#555;text-decoration:none;font-size:14px;transition:.3s;display:flex;align-items:center;gap:8px}
+.footer-col ul a:hover{color:var(--gold);padding-right:5px}
+.footer-col ul a i{font-size:11px;opacity:.5}
+.footer-divider{height:1px;background:rgba(255,255,255,.05);margin-bottom:28px}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-bottom p{color:#333;font-size:13px}
+.footer-bottom span{color:var(--gold)}
+.footer-badge{
+  display:flex;align-items:center;gap:8px;
+  color:#333;font-size:13px;
+}
+.footer-badge i{color:var(--gold)}
+
+/* ══════════════════ ANIMATIONS ══════════════════ */
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeSlideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* ══════════════════ MOBILE MENU ══════════════════ */
+.mobile-menu{
+  position:fixed;top:0;right:-100%;width:100%;height:100%;
+  background:rgba(10,10,10,.98);backdrop-filter:blur(20px);
+  z-index:9998;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  transition:.4s ease;
+}
+.mobile-menu.open{right:0}
+.mobile-menu a{color:#fff;text-decoration:none;font-size:24px;font-weight:700;transition:.3s}
+.mobile-menu a:hover{color:var(--gold)}
+.mobile-close{position:absolute;top:25px;left:25px;background:none;border:none;color:var(--gold);font-size:28px;cursor:pointer}
+
+/* ══════════════════ RESPONSIVE ══════════════════ */
+@media(max-width:1100px){
+  section{padding:90px 40px}
+  .about,.menu,.testimonials,.gallery,.experience,.reservation,.cta-section{padding:90px 40px}
+  .stats-bar{padding:40px}
+  footer{padding:60px 40px 25px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  #navbar,#navbar.scrolled{padding:16px 40px}
+}
+@media(max-width:900px){
+  .about-grid,.exp-grid,.res-grid{grid-template-columns:1fr}
+  .about-imgs{height:350px;margin-bottom:40px}
+  .about-img-main{width:80%;height:300px}
+  .about-img-sec{width:55%;height:200px}
+  .gallery-mosaic{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+  .gal-item:nth-child(1),.gal-item:nth-child(5){grid-column:auto}
+  .gal-inner{height:180px}
+}
+@media(max-width:700px){
+  section,footer{padding:70px 20px}
+  .about,.menu,.testimonials,.gallery,.experience,.reservation,.cta-section{padding:70px 20px}
+  .stats-bar{padding:35px 20px;gap:20px}
+  .stat-divider{display:none}
+  nav ul{display:none}
+  .hamburger{display:flex}
+  #navbar,#navbar.scrolled{padding:14px 20px}
+  .form-row{grid-template-columns:1fr}
+  .res-form-wrap{padding:28px 22px}
+  .footer-top{grid-template-columns:1fr;gap:35px}
+  .exp-cards{grid-template-columns:1fr}
+  .exp-card.featured{grid-column:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ NAVBAR ══════════════════ -->
+<header id="navbar">
+  <a href="#" class="logo-wrap">
+    <div class="logo-icon">🍽</div>
+    <div class="logo-text">لا<span>فييستا</span></div>
+  </a>
+  <nav>
+    <ul>
+      <li><a href="#about">عن المطعم</a></li>
+      <li><a href="#menu">القائمة</a></li>
+      <li><a href="#gallery">المعرض</a></li>
+      <li><a href="#reviews">التقييمات</a></li>
+      <li><a href="#reservation" class="nav-cta">احجز طاولة</a></li>
+    </ul>
+  </nav>
+  <div class="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()"><i class="fas fa-times"></i></button>
+  <a href="#about" onclick="toggleMenu()">عن المطعم</a>
+  <a href="#menu" onclick="toggleMenu()">القائمة</a>
+  <a href="#gallery" onclick="toggleMenu()">المعرض</a>
+  <a href="#reviews" onclick="toggleMenu()">التقييمات</a>
+  <a href="#reservation" onclick="toggleMenu()" style="color:var(--gold)">احجز طاولة ←</a>
+</div>
+
+<!-- ══════════════════ HERO ══════════════════ -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-glow"></div>
+  <span class="floating-icon fi1">🥗</span>
+  <span class="floating-icon fi2">🍷</span>
+  <span class="floating-icon fi3">🧆</span>
+  <span class="floating-icon fi4">🫕</span>
+  <span class="floating-icon fi5">🍰</span>
+  <span class="floating-icon fi6">🌿</span>
+  <div class="hero-content">
+    <div class="hero-tag"><i class="fas fa-star"></i> مطعم #1 في المدينة منذ 2010 <i class="fas fa-star"></i></div>
+    <h1>طعامٌ يُصنع<br/>من <em>القلب</em></h1>
+    <p class="hero-sub">نقدّم لك تجربة طعام استثنائية تجمع بين الأصالة العربية والإبداع العصري، بأيدي طهاة حاصلين على جوائز دولية</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-gold"><i class="fas fa-utensils"></i> استكشف القائمة</a>
+      <a href="#reservation" class="btn btn-ghost"><i class="fas fa-calendar-alt"></i> احجز طاولتك</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>SCROLL</span>
+  </div>
+</section>
+
+<!-- ══════════════════ STATS ══════════════════ -->
+<div class="stats-bar reveal">
+  <div class="stat-item">
+    <div class="stat-num">15+</div>
+    <div class="stat-label">سنة من الخبرة</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">320</div>
+    <div class="stat-label">طبق في القائمة</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">80K+</div>
+    <div class="stat-label">عميل سعيد</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">18</div>
+    <div class="stat-label">جائزة دولية</div>
+  </div>
+  <div class="stat-divider"></div>
+  <div class="stat-item">
+    <div class="stat-num">4.9★</div>
+    <div class="stat-label">متوسط التقييم</div>
+  </div>
+</div>
+
+<!-- ══════════════════ ABOUT ══════════════════ -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-imgs reveal">
+      <div class="about-img-main">👨‍🍳</div>
+      <div class="about-img-sec">🥘</div>
+      <div class="about-award">
+        <div class="num">★1</div>
+        <div class="lbl">أفضل مطعم</div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <div class="sec-label">عن المطعم</div>
+      <h2 class="sec-title">قصةٌ بدأت بـ<span> شغف</span> حقيقي</h2>
+      <p class="sec-desc">في عام 2010، فتحنا أبوابنا بحلم بسيط: تقديم طعام يُشعرك بالدفء والانتماء. اليوم، نفخر بأننا وجهة كل من يبحث عن تجربة طعام أصيلة لا تُنسى.</p>
+      <div class="about-features">
+        <div class="ab-feat">
+          <div class="ab-feat-icon"><i class="fas fa-leaf"></i></div>
+          <div class="ab-feat-text">
+            <h4>مكونات طازجة 100%</h4>
+            <p>نختار مكوناتنا يومياً من أفضل المصادر المحلية والعضوية</p>
+          </div>
+        </div>
+        <div class="ab-feat">
+          <div class="ab-feat-icon"><i class="fas fa-award"></i></div>
+          <div class="ab-feat-text">
+            <h4>طهاة معتمدون دولياً</h4>
+            <p>فريقنا من أمهر الطهاة الحاصلين على شهادات من مدارس الطهي العالمية</p>
+          </div>
+        </div>
+        <div class="ab-feat">
+          <div class="ab-feat-icon"><i class="fas fa-heart"></i></div>
+          <div class="ab-feat-text">
+            <h4>وصفات موروثة بعناية</h4>
+            <p>نحافظ على الوصفات الأصيلة المتوارثة عبر الأجيال مع لمسة إبداعية</p>
+          </div>
+        </div>
+      </div>
+      <a href="#reservation" class="btn btn-gold" style="display:inline-flex;margin-top:10px">احجز تجربتك الآن <i class="fas fa-arrow-left"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ MENU ══════════════════ -->
+<section class="menu" id="menu">
+  <div class="sec-header reveal">
+    <div class="sec-label">قائمة الطعام</div>
+    <h2 class="sec-title">أشهى <span>الأطباق</span> المختارة</h2>
+    <p class="sec-desc">كل طبق يُعدّ بعناية واهتمام بالغ لإرضاء ذوقك الرفيع وإسعاد حواسك</p>
+  </div>
+  <div class="menu-filters reveal">
+    <button class="filter-btn active" onclick="filterMenu(this,'all')">🍽 الكل</button>
+    <button class="filter-btn" onclick="filterMenu(this,'app')">🥗 مقبلات</button>
+    <button class="filter-btn" onclick="filterMenu(this,'main')">🍖 رئيسية</button>
+    <button class="filter-btn" onclick="filterMenu(this,'sea')">🦞 مأكولات بحرية</button>
+    <button class="filter-btn" onclick="filterMenu(this,'des')">🍰 حلويات</button>
+    <button class="filter-btn" onclick="filterMenu(this,'drk')">🧃 مشروبات</button>
+  </div>
+  <div class="menu-grid reveal" id="menuGrid">
+
+    <div class="dish-card" data-cat="app">
+      <div class="dish-img"><div class="dish-img-emoji">🥗</div><span class="dish-badge badge-top">الأكثر طلبًا</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(284)</span></div>
+        <h3>سلطة الفتوش الشامية</h3>
+        <p>خضروات طازجة مع فقوس مقلي وصلصة الرمان الأصيلة وزيت الزيتون</p>
+        <div class="dish-footer">
+          <div class="dish-price">38 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="app">
+      <div class="dish-img" style="background:linear-gradient(135deg,#1a1200,#2a1e00)"><div class="dish-img-emoji">🧆</div><span class="dish-badge badge-new">جديد</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(196)</span></div>
+        <h3>فلافل المشوي المقرمش</h3>
+        <p>فلافل هشة ومقرمشة مع صلصة الطحينة البيضاء والخضار الطازجة</p>
+        <div class="dish-footer">
+          <div class="dish-price">25 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="app">
+      <div class="dish-img" style="background:linear-gradient(135deg,#001a10,#002a18)"><div class="dish-img-emoji">🥙</div><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★☆</span><span class="rating-count">(142)</span></div>
+        <h3>حمص بالطحينة الذهبية</h3>
+        <p>حمص كريمي ناعم مع زيت زيتون بكر وصنوبر محمص وبابريكا</p>
+        <div class="dish-footer">
+          <div class="dish-price">30 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="main">
+      <div class="dish-img" style="background:linear-gradient(135deg,#2a0800,#4a1200)"><div class="dish-img-emoji">🍖</div><span class="dish-badge badge-hot">🔥 رائج</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(521)</span></div>
+        <h3>كبسة الجمل الملكية</h3>
+        <p>أرز بسمتي عطري مع لحم طري وتوابل عربية أصيلة وزعفران إيراني</p>
+        <div class="dish-footer">
+          <div class="dish-price">135 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="main">
+      <div class="dish-img" style="background:linear-gradient(135deg,#1a0500,#320a00)"><div class="dish-img-emoji">🥩</div><span class="dish-badge badge-top">شيف يوصي</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(387)</span></div>
+        <h3>مشاوي مشكّلة الفحم</h3>
+        <p>تشكيلة فاخرة من الشيش طاووق والكباب والدجاج المشوي على فحم الجوز</p>
+        <div class="dish-footer">
+          <div class="dish-price">195 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="sea">
+      <div class="dish-img" style="background:linear-gradient(135deg,#001520,#002535)"><div class="dish-img-emoji">🦞</div><span class="dish-badge badge-new">حصري</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(203)</span></div>
+        <h3>كنغر البحر بالثوم</h3>
+        <p>جراد البحر الطازج مع صلصة الثوم والليمون والأعشاب المعطّرة</p>
+        <div class="dish-footer">
+          <div class="dish-price">285 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="sea">
+      <div class="dish-img" style="background:linear-gradient(135deg,#001020,#001830)"><div class="dish-img-emoji">🐟</div><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★☆</span><span class="rating-count">(178)</span></div>
+        <h3>سمك المشوي بالأعشاب</h3>
+        <p>سمك طازج مشوي مع أعشاب البحر المتوسط وصلصة الليمون المحمّر</p>
+        <div class="dish-footer">
+          <div class="dish-price">165 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="des">
+      <div class="dish-img" style="background:linear-gradient(135deg,#1a0a00,#2a1200)"><div class="dish-img-emoji">🍰</div><span class="dish-badge badge-hot">❤ المفضل</span><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(432)</span></div>
+        <h3>كنافة نابلسية بالجبن</h3>
+        <p>كنافة ذهبية هشة محشوة بجبن نابلسي طازج مع قطر العسل والقشدة</p>
+        <div class="dish-footer">
+          <div class="dish-price">48 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="dish-card" data-cat="drk">
+      <div class="dish-img" style="background:linear-gradient(135deg,#0a1500,#101f00)"><div class="dish-img-emoji">🧃</div><div class="dish-like"><i class="fas fa-heart"></i></div></div>
+      <div class="dish-body">
+        <div class="dish-rating"><span class="stars-g">★★★★★</span><span class="rating-count">(315)</span></div>
+        <h3>عصير العنب الأناضولي</h3>
+        <p>مزيج طازج من عنب الأناضول مع النعناع البري والزنجبيل الطازج</p>
+        <div class="dish-footer">
+          <div class="dish-price">22 <small>ر.س</small></div>
+          <button class="add-to-cart">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ EXPERIENCE ══════════════════ -->
+<section class="experience" id="experience">
+  <div class="exp-grid">
+    <div class="exp-text reveal">
+      <div class="sec-label">تجربتنا</div>
+      <h2 class="sec-title">أكثر من مجرد<br/><span>وجبة</span></h2>
+      <p class="sec-desc">نؤمن بأن تناول الطعام تجربة متكاملة تبدأ من لحظة دخولك وتنتهي بابتسامتك عند المغادرة.</p>
+      <div class="exp-quote">
+        <p>"الطعام الجيد هو أساس السعادة الحقيقية — وهذا ما نسعى لتحقيقه في كل طبق"</p>
+        <cite>— الشيف أحمد الرشيد، المؤسس</cite>
+      </div>
+      <a href="#about" class="btn btn-gold">اعرف المزيد <i class="fas fa-arrow-left"></i></a>
+    </div>
+    <div class="exp-cards reveal">
+      <div class="exp-card featured">
+        <div class="exp-icon">🏆</div>
+        <h3>جائزة أفضل مطعم عربي 2024</h3>
+        <p>حصلنا على لقب أفضل مطعم عربي للسنة الرابعة على التوالي من مجلة الطعام الدولية</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🌿</div>
+        <h3>عضوية الطعام المستدام</h3>
+        <p>معتمدون في استخدام المكونات العضوية والمستدامة</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">👨‍🍳</div>
+        <h3>طهاة من 8 دول</h3>
+        <p>فريقنا متعدد الثقافات يجلب نكهات العالم إلى طبقك</p>
+      </div>
+      <div class="exp-card">
+        <div class="exp-icon">🎵</div>
+        <h3>أمسيات موسيقية حية</h3>
+        <p>كل خميس وجمعة موسيقى عربية أصيلة مباشرة</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ GALLERY ══════════════════ -->
+<section class="gallery" id="gallery">
+  <div class="sec-header reveal">
+    <div class="sec-label">معرض الصور</div>
+    <h2 class="sec-title">لحظات <span>لا تُنسى</span></h2>
+    <p class="sec-desc">كل صورة تحكي قصة، وكل طبق يُخبر عن شغف</p>
+  </div>
+  <div class="gallery-mosaic reveal">
+    <div class="gal-item"><div class="gal-inner gi1">🍽</div><div class="gal-overlay"><i class="fas fa-expand"></i><span>أطباقنا المميزة</span></div></div>
+    <div class="gal-item"><div class="gal-inner gi2">🥗</div><div class="gal-overlay"><i class="fas fa-expand"></i><span>المقبلات الطازجة</span></div></div>
+    <div class="gal-item"><div class="gal-inner gi3">🍷</div><div class="gal-overlay"><i class="fas fa-expand"></i><span>المشروبات الفاخرة</span></div></div>
+    <div class="gal-item"><div class="gal-inner gi4">🦞</div><div class="gal-overlay"><i class="fas fa-expand"></i><span>المأكولات البحرية</span></div></div>
+    <div class="gal-item"><div class="gal-inner gi5">🍰</div><div class="gal-overlay"><i class="fas fa-expand"></i><span>الحلويات الشهية</span></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════ TESTIMONIALS ══════════════════ -->
+<section class="testimonials" id="reviews">
+  <div class="sec-header reveal">
+    <div class="sec-label">آراء عملائنا</div>
+    <h2 class="sec-title">ماذا يقولون <span>عنّا؟</span></h2>
+    <p class="sec-desc">رأيهم هو أكبر جائزة نفخر بها</p>
+  </div>
+  <div class="reviews-grid reveal">
+
+    <div class="review-card featured-review">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">تجربة لا تُوصف! منذ أول لقمة أحسست أنني في مكان مختلف تماماً. الطعام يُعبّر عن شغف حقيقي وخبرة عميقة. أصبح المطعم المفضل لعائلتنا في كل مناسبة.</p>
+      <div class="reviewer">
+        <div class="rev-avatar">م</div>
+        <div>
+          <div class="rev-name">محمد الشهراني</div>
+          <div class="rev-role">مهندس، الرياض</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">الكبسة والمشاوي من أفضل ما ذقت في حياتي. الخدمة راقية جداً والجو يُريحك من أول لحظة. سأعود بالتأكيد وسأُحضر أصدقائي معي.</p>
+      <div class="reviewer">
+        <div class="rev-avatar">س</div>
+        <div>
+          <div class="rev-name">سارة العتيبي</div>
+          <div class="rev-role">مصممة جرافيك، جدة</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">أحتفلت بعيد ميلادي هنا وكان الحفل مميزاً جداً. الطاقم تعامل معنا باحترافية عالية ونظّم المفاجأة بشكل رائع. شكراً من القلب!</p>
+      <div class="reviewer">
+        <div class="rev-avatar">ن</div>
+        <div>
+          <div class="rev-name">نورة القحطاني</div>
+          <div class="rev-role">معلمة، الدمام</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">كنافة نابلسية بالجبن من هنا تُذكّرني بكنافة جدّتي. لم أتوقع أن أجد هذا الطعم الأصيل في مطعم عصري. حقاً استثنائي!</p>
+      <div class="reviewer">
+        <div class="rev-avatar">خ</div>
+        <div>
+          <div class="rev-name">خالد المطيري</div>
+          <div class="rev-role">رجل أعمال، الكويت</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">زرت كثيراً من المطاعم الفاخرة حول العالم، ولافييستا يستحق مكانة بجانبهم. الاهتمام بالتفاصيل يعكس احترافية حقيقية.</p>
+      <div class="reviewer">
+        <div class="rev-avatar">ف</div>
+        <div>
+          <div class="rev-name">فيصل الدوسري</div>
+          <div class="rev-role">مستشار، دبي</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="review-card featured-review">
+      <div class="review-q">"</div>
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">الأمسية الموسيقية مع المشاوي كانت مزيجاً سحرياً! ذهبت مع زوجي لعيد الزواج وكانت أجمل ليلة. سنعود بكل تأكيد وسنجلب عائلتنا.</p>
+      <div class="reviewer">
+        <div class="rev-avatar">ر</div>
+        <div>
+          <div class="rev-name">ريم الزهراني</div>
+          <div class="rev-role">طبيبة، الرياض</div>
+          <div class="rev-verified"><i class="fas fa-check-circle"></i> زيارة موثّقة</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════ RESERVATION ══════════════════ -->
+<section class="reservation" id="reservation">
+  <div class="res-grid">
+    <div class="res-info reveal">
+      <div class="sec-label">احجز طاولتك</div>
+      <h2 class="sec-title">نحن بانتظار<br/><span>ضيوفنا</span></h2>
+      <p class="sec-desc">احجز طاولتك الآن وتمتع بتجربة طعام لا تُنسى. نستقبل حجوزاتك على مدار الساعة.</p>
+      <div class="contact-cards">
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fas fa-phone"></i></div>
+          <div><div class="cc-label">اتصل بنا</div><div class="cc-value">+963 994312003</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="cc-label">موقعنا</div><div class="cc-value">سوريا</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fas fa-clock"></i></div>
+          <div><div class="cc-label">ساعات العمل</div><div class="cc-value">12:00 ظهراً — 12:00 منتصف الليل</div></div>
+        </div>
+        <div class="contact-card">
+          <div class="cc-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><div class="cc-label">واتساب</div><div class="cc-value">+963 994312003</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="res-form-wrap reveal">
+      <h3>احجز طاولتك الآن</h3>
+      <p>سنتواصل معك لتأكيد الحجز خلال 30 دقيقة</p>
+      <form onsubmit="submitForm(event)">
+        <div class="form-row">
+          <div class="f-group">
+            <label>الاسم الكامل</label>
+            <input type="text" placeholder="محمد أحمد" required/>
+          </div>
+          <div class="f-group">
+            <label>رقم الجوال</label>
+            <input type="tel" placeholder="+966 5x xxx xxxx" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="f-group">
+            <label>تاريخ الحجز</label>
+            <input type="date" required/>
+          </div>
+          <div class="f-group">
+            <label>الوقت المفضل</label>
+            <input type="time" required/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="f-group">
+            <label>عدد الأشخاص</label>
+            <select>
+              <option>1-2 شخص</option>
+              <option>3-4 أشخاص</option>
+              <option>5-6 أشخاص</option>
+              <option>7-10 أشخاص</option>
+              <option>أكثر من 10</option>
+            </select>
+          </div>
+          <div class="f-group">
+            <label>نوع المناسبة</label>
+            <select>
+              <option>عشاء عادي</option>
+              <option>عيد ميلاد</option>
+              <option>ذكرى زواج</option>
+              <option>اجتماع عمل</option>
+              <option>احتفال عائلي</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="f-group">
+            <label>طلبات خاصة (اختياري)</label>
+            <textarea placeholder="أي طلبات أو تفضيلات تودّ إخبارنا بها..."></textarea>
+          </div>
+        </div>
+        <button type="submit" class="form-submit">
+          <i class="fas fa-calendar-check"></i> تأكيد الحجز
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════ CTA ══════════════════ -->
+<section class="cta-section reveal">
+  <h2>🍽 عيّدوا معنا بأجمل الأطباق</h2>
+  <p>احجز طاولتك اليوم واحصل على حلوى مجانية لكل المائدة</p>
+  <a href="#reservation" class="btn-dark"><i class="fas fa-gift"></i> احجز واستمتع بالعرض</a>
+</section>
+
+<!-- ══════════════════ FOOTER ══════════════════ -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo-wrap">
+        <div class="logo-icon">🍽</div>
+        <div class="logo-text">لا<span>فييستا</span></div>
+      </a>
+      <p>نقدّم تجربة طعام استثنائية تجمع بين الأصالة العربية والإبداع العصري منذ عام 2010</p>
+      <div class="socials">
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-snapchat"></i></a>
+        <a href="#"><i class="fab fa-tiktok"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <ul>
+        <li><a href="#about"><i class="fas fa-chevron-left"></i> عن المطعم</a></li>
+        <li><a href="#menu"><i class="fas fa-chevron-left"></i> قائمة الطعام</a></li>
+        <li><a href="#gallery"><i class="fas fa-chevron-left"></i> المعرض</a></li>
+        <li><a href="#reviews"><i class="fas fa-chevron-left"></i> التقييمات</a></li>
+        <li><a href="#reservation"><i class="fas fa-chevron-left"></i> الحجز</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>خدماتنا</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-chevron-left"></i> طلب توصيل</a></li>
+        <li><a href="#"><i class="fas fa-chevron-left"></i> حجوزات خاصة</a></li>
+        <li><a href="#"><i class="fas fa-chevron-left"></i> بوفيه مفتوح</a></li>
+        <li><a href="#"><i class="fas fa-chevron-left"></i> وليمة المناسبات</a></li>
+        <li><a href="#"><i class="fas fa-chevron-left"></i> طعام تجمعات</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>تواصل معنا</h4>
+      <ul>
+        <li><a href="#"><i class="fas fa-phone"></i> 994312003 963+</a></li>
+        <li><a href="#"><i class="fab fa-whatsapp"></i> واتساب</a></li>
+        <li><a href="#"><i class="fas fa-envelope"></i> oalshi570@gmail.com</a></li>
+        <li><a href="#"><i class="fas fa-map-marker-alt"></i>سوريا حمص</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-divider"></div>
+  <div class="footer-bottom">
+    <p>© 2025 مطعم <span>لافييستا</span> — جميع الحقوق محفوظة</p>
+    <div class="footer-badge"><i class="fas fa-heart"></i> صُنع بشغف لأجلكم</div>
+  </div>
+</footer>
+
+<script>
+// ── Navbar scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50)
+})
+
+// ── Reveal on scroll
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')})
+},{threshold:.12})
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))
+
+// ── Mobile menu
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open')
+}
+
+// ── Menu filter
+function filterMenu(btn,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'))
+  btn.classList.add('active')
+  document.querySelectorAll('.dish-card').forEach(card=>{
+    const show=cat==='all'||card.dataset.cat===cat
+    card.style.display=show?'block':'none'
+    if(show){card.style.animation='none';card.offsetHeight;card.style.animation='fadeSlideUp .4s ease both'}
+  })
+}
+
+// ── Add to cart click
+document.querySelectorAll('.add-to-cart').forEach(btn=>{
+  btn.addEventListener('click',function(){
+    this.textContent='✓'
+    this.style.background='#1a8a3a'
+    this.style.color='#fff'
+    setTimeout(()=>{
+      this.textContent='+'
+      this.style.background=''
+      this.style.color=''
+    },1500)
+  })
+})
+
+// ── Like button
+document.querySelectorAll('.dish-like').forEach(btn=>{
+  btn.addEventListener('click',function(e){
+    e.stopPropagation()
+    this.classList.toggle('liked')
+    this.style.background=this.classList.contains('liked')?'rgba(255,107,107,.3)':'rgba(0,0,0,.5)'
+    this.style.transform='scale(1.3)'
+    setTimeout(()=>this.style.transform='',300)
+  })
+})
+
+// ── Form submit
+function submitForm(e){
+  e.preventDefault()
+  const btn=e.target.querySelector('.form-submit')
+  btn.innerHTML='<i class="fas fa-check"></i> تم الحجز بنجاح!'
+  btn.style.background='linear-gradient(135deg,#1a8a3a,#0d5a25)'
+  btn.style.color='#fff'
+  setTimeout(()=>{
+    btn.innerHTML='<i class="fas fa-calendar-check"></i> تأكيد الحجز'
+    btn.style.background=''
+    btn.style.color=''
+    e.target.reset()
+  },3000)
+}
+</script>
+</body>
+</html>
+</parameter>
+</invoke>
+</function_calls>
